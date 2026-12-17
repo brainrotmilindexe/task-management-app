@@ -2,6 +2,8 @@
 
 **Plan clearly. Focus deeply. Finish consistently.**
 
+**Live demo:** https://task-management-app-uxv2.onrender.com · **Repository:** https://github.com/brainrotmilindexe/task-management-app
+
 A complete, local-first personal productivity workspace built with React, TypeScript, Vite, Tailwind CSS and IndexedDB. It brings tasks, projects, calendar planning, time-blocking, a focus timer, notes, analytics and eight complete themes into one polished interface.
 
 - Deployable as a static site on Render's free tier: no backend, no API keys, no paid services.
@@ -393,7 +395,7 @@ Requirements:
 
 ```bash
 # 1. Get the project
-git clone https://github.com/<your-username>/task-management-app.git
+git clone https://github.com/brainrotmilindexe/task-management-app.git
 cd task-management-app
 
 # 2. Install dependencies from the lockfile
@@ -440,6 +442,17 @@ The service worker only registers in production builds, so development keeps ins
 
 The app is a static single-page application. It needs **no backend, no database service and no paid Render plan**.
 
+### Live deployment
+
+This project is already deployed on Render's free static hosting:
+
+- **Live app:** https://task-management-app-uxv2.onrender.com
+- **GitHub repository:** https://github.com/brainrotmilindexe/task-management-app
+- **Render dashboard:** https://dashboard.render.com/static/srv-dci3eki9lscs73f0pbmg
+- **Service:** Render Static Site `task-management-app` (build `npm run build`, publish `dist`, rewrite `/*` → `/index.html`, auto-deploys on every push to `main`)
+
+The live site is a fresh, empty workspace for each visitor because all data is stored in the visitor's own browser. Use **Load sample workspace** on the dashboard to explore it with example data.
+
 ### Option A — Blueprint (recommended)
 
 The repository includes `render.yaml`:
@@ -451,10 +464,24 @@ services:
     runtime: static
     buildCommand: npm run build
     staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
     routes:
       - type: rewrite
         source: /*
         destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
 ```
 
 Steps:
