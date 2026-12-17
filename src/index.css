@@ -1,0 +1,395 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Components use Tailwind colours mapped to these variables.
+   Theme-specific values only live here.
+--------------------------------------------------------------------------- */
+
+:root,
+[data-theme='light'] {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --elevated: #eef0f7;
+  --sidebar: #ffffff;
+  --text: #202336;
+  --text-2: #6b7389;
+  --border: #e8eaf1;
+  --primary: #635beb;
+  --primary-2: #8179f2;
+  --accent: #19b89a;
+  --success: #159b70;
+  --warning: #e6a23c;
+  --error: #dc5964;
+  --on-primary: #ffffff;
+  --chart-grid: #e8eaf1;
+}
+
+[data-theme='dark'] {
+  --bg: #11131b;
+  --surface: #191c27;
+  --elevated: #222635;
+  --sidebar: #151822;
+  --text: #f0f1f7;
+  --text-2: #a1a7ba;
+  --border: #303548;
+  --primary: #938bff;
+  --primary-2: #aba4ff;
+  --accent: #2ecfb0;
+  --success: #3ccf9b;
+  --warning: #eab35c;
+  --error: #f27c86;
+  --on-primary: #14131f;
+  --chart-grid: #2a2f41;
+}
+
+[data-theme='midnight'] {
+  --bg: #0a0f1e;
+  --surface: #111a33;
+  --elevated: #18244a;
+  --sidebar: #0d1529;
+  --text: #e8ecff;
+  --text-2: #9aa6d0;
+  --border: #24305a;
+  --primary: #8b7cff;
+  --primary-2: #a79bff;
+  --accent: #3dd6c6;
+  --success: #42d3a4;
+  --warning: #f0b65c;
+  --error: #ff7d8d;
+  --on-primary: #0d0f1f;
+  --chart-grid: #1f2a52;
+}
+
+[data-theme='ocean'] {
+  --bg: #f1f7fb;
+  --surface: #ffffff;
+  --elevated: #e4f0f7;
+  --sidebar: #ffffff;
+  --text: #0f2a3a;
+  --text-2: #567588;
+  --border: #d2e4ee;
+  --primary: #0b6fa8;
+  --primary-2: #2794c9;
+  --accent: #0e9f99;
+  --success: #0f8a6a;
+  --warning: #c2861f;
+  --error: #cf4a5b;
+  --on-primary: #ffffff;
+  --chart-grid: #d2e4ee;
+}
+
+[data-theme='forest'] {
+  --bg: #f2f6f1;
+  --surface: #ffffff;
+  --elevated: #e5efe2;
+  --sidebar: #ffffff;
+  --text: #1c2c21;
+  --text-2: #5c7262;
+  --border: #d6e3d3;
+  --primary: #2c7a4b;
+  --primary-2: #46996a;
+  --accent: #b07d2b;
+  --success: #24804f;
+  --warning: #b07d2b;
+  --error: #c24d52;
+  --on-primary: #ffffff;
+  --chart-grid: #d6e3d3;
+}
+
+[data-theme='sunset'] {
+  --bg: #fcf4ef;
+  --surface: #ffffff;
+  --elevated: #fae7dc;
+  --sidebar: #ffffff;
+  --text: #33201a;
+  --text-2: #856458;
+  --border: #f0dcd1;
+  --primary: #c24e28;
+  --primary-2: #dd7049;
+  --accent: #c98a1b;
+  --success: #2f8a5f;
+  --warning: #bd7d14;
+  --error: #c9423f;
+  --on-primary: #ffffff;
+  --chart-grid: #f0dcd1;
+}
+
+[data-theme='rose'] {
+  --bg: #faf3f6;
+  --surface: #ffffff;
+  --elevated: #f5e3ec;
+  --sidebar: #ffffff;
+  --text: #2c1d2a;
+  --text-2: #7f6276;
+  --border: #ecd7e2;
+  --primary: #b04480;
+  --primary-2: #cc68a0;
+  --accent: #7c5cc4;
+  --success: #21846a;
+  --warning: #b07d2b;
+  --error: #c2405a;
+  --on-primary: #ffffff;
+  --chart-grid: #ecd7e2;
+}
+
+[data-theme='contrast'] {
+  --bg: #ffffff;
+  --surface: #f4f4f4;
+  --elevated: #e6e6e6;
+  --sidebar: #ffffff;
+  --text: #000000;
+  --text-2: #3d3d3d;
+  --border: #595959;
+  --primary: #1b3db8;
+  --primary-2: #3459d6;
+  --accent: #005b52;
+  --success: #005a34;
+  --warning: #7a4a00;
+  --error: #a8001c;
+  --on-primary: #ffffff;
+  --chart-grid: #8c8c8c;
+}
+
+:root {
+  --primary-soft: color-mix(in srgb, var(--primary) 12%, var(--surface));
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  --success-soft: color-mix(in srgb, var(--success) 13%, var(--surface));
+  --warning-soft: color-mix(in srgb, var(--warning) 16%, var(--surface));
+  --error-soft: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --hover: color-mix(in srgb, var(--text) 5%, var(--surface));
+  color-scheme: light;
+}
+
+[data-theme='dark'],
+[data-theme='midnight'] {
+  color-scheme: dark;
+  --primary-soft: color-mix(in srgb, var(--primary) 18%, var(--surface));
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  --success-soft: color-mix(in srgb, var(--success) 16%, var(--surface));
+  --warning-soft: color-mix(in srgb, var(--warning) 18%, var(--surface));
+  --error-soft: color-mix(in srgb, var(--error) 16%, var(--surface));
+  --hover: color-mix(in srgb, var(--text) 7%, var(--surface));
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--ink, var(--text));
+  }
+
+  input[type='date'],
+  input[type='time'] {
+    color-scheme: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-2);
+    opacity: 0.85;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink outline-none transition-colors;
+  }
+
+  .input:hover {
+    border-color: color-mix(in srgb, var(--text) 22%, var(--border));
+  }
+
+  .input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+
+  .input[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+
+  .dropdown-panel {
+    @apply rounded-xl border border-line bg-surface shadow-pop;
+  }
+
+  .menu-item {
+    @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-ink transition-colors;
+  }
+
+  .menu-item:hover,
+  .menu-item:focus-visible {
+    @apply bg-hover;
+  }
+
+  .page-title {
+    @apply font-display text-2xl font-bold tracking-tight sm:text-[28px];
+  }
+
+  .section-title {
+    @apply font-display text-base font-bold tracking-tight;
+  }
+
+  .kbd {
+    @apply inline-flex h-5 min-w-[20px] items-center justify-center rounded-md border border-line bg-elevated px-1.5 font-sans text-[11px] font-medium text-muted;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--text) 22%, transparent) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--text) 20%, transparent);
+    border-radius: 999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Smooth theme switch, applied briefly while tokens change. */
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.22s ease,
+    fill 0.22s ease,
+    stroke 0.22s ease !important;
+}
+
+/* Global scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text) 22%, transparent) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text) 20%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Skeleton loader */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--elevated);
+  border-radius: 10px;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--surface) 60%, transparent),
+    transparent
+  );
+  animation: shimmer 1.4s infinite;
+}
+
+/* Focus mode ambient background */
+.ambient-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: float 10s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) scale(1.05);
+  }
+}
+
+/* Reduced motion: disable non-essential animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
